@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Rohan Goel — Business Dashboard</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#ffffff;--bg2:#f8f9fa;--bg3:#f1f3f5;
+  --text:#1a1a1a;--text2:#6b7280;--text3:#9ca3af;
+  --border:#e5e7eb;--border2:#d1d5db;
+  --blue:#2563eb;--blue-bg:#eff6ff;--blue-text:#1d4ed8;
+  --green:#16a34a;--green-bg:#f0fdf4;--green-text:#15803d;
+  --red:#dc2626;--red-bg:#fef2f2;--red-text:#b91c1c;
+  --amber:#d97706;--amber-bg:#fffbeb;--amber-text:#b45309;
+  --radius:8px;--radius-lg:12px;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg3);color:var(--text);font-size:14px;min-height:100vh}
+/* HEADER */
+.header{background:var(--blue);color:#fff;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,0.15)}
+.header-title{font-size:17px;font-weight:600}
+.header-sub{font-size:12px;opacity:0.8;margin-top:1px}
+.header-right{display:flex;gap:10px;align-items:center}
+.hbtn{padding:7px 14px;border-radius:var(--radius);border:1.5px solid rgba(255,255,255,0.4);background:rgba(255,255,255,0.1);color:#fff;cursor:pointer;font-size:12px;font-family:inherit}
+.hbtn:hover{background:rgba(255,255,255,0.2)}
+/* NAV */
+.nav{background:var(--bg);border-bottom:1px solid var(--border);padding:0 24px;display:flex;gap:2px;overflow-x:auto}
+.nav-tab{padding:12px 16px;font-size:13px;cursor:pointer;border:none;background:none;color:var(--text2);border-bottom:2px solid transparent;white-space:nowrap;font-family:inherit;font-weight:500}
+.nav-tab.active{color:var(--blue);border-bottom-color:var(--blue)}
+.nav-tab:hover:not(.active){color:var(--text)}
+/* LAYOUT */
+.main{padding:20px 24px;max-width:1200px;margin:0 auto}
+.section{display:none}.section.active{display:block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+@media(max-width:768px){.grid2,.grid3,.grid4,.grid5{grid-template-columns:1fr 1fr}.main{padding:14px 14px}.grid5{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.grid2,.grid3,.grid4,.grid5{grid-template-columns:1fr}}
+/* CARDS */
+.card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px 20px;margin-bottom:16px}
+.metric{background:var(--bg2);border-radius:var(--radius);padding:14px 16px}
+.ml{font-size:11px;color:var(--text2);margin-bottom:4px;font-weight:500;text-transform:uppercase;letter-spacing:0.5px}
+.mv{font-size:20px;font-weight:700;color:var(--text)}
+.mv.g{color:var(--green)}.mv.r{color:var(--red)}.mv.a{color:var(--amber)}.mv.b{color:var(--blue)}
+.card-title{font-size:15px;font-weight:600;margin-bottom:14px;color:var(--text)}
+/* FORM */
+.form-row{display:grid;gap:10px;margin-bottom:10px}
+.form-row.t{grid-template-columns:1fr 1fr}
+.form-row.th{grid-template-columns:1fr 1fr 1fr}
+.form-row.fo{grid-template-columns:1fr 1fr 1fr 1fr}
+@media(max-width:600px){.form-row.t,.form-row.th,.form-row.fo{grid-template-columns:1fr 1fr}}
+label{font-size:12px;color:var(--text2);display:block;margin-bottom:4px;font-weight:500}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid var(--border2);border-radius:var(--radius);font-size:13px;font-family:inherit;color:var(--text);background:var(--bg);outline:none;transition:border 0.15s}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 2px rgba(37,99,235,0.1)}
+textarea{height:60px;resize:vertical}
+/* BUTTONS */
+.btn{padding:8px 16px;font-size:13px;cursor:pointer;border-radius:var(--radius);border:1px solid var(--border2);background:var(--bg);color:var(--text);font-family:inherit;font-weight:500;transition:all 0.15s}
+.btn:hover{background:var(--bg2);border-color:var(--text2)}
+.btn.p{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn.p:hover{background:#1d4ed8}
+.btn.g{background:var(--green);color:#fff;border-color:var(--green)}
+.btn.g:hover{background:#15803d}
+.btn.sm{padding:4px 10px;font-size:11px}
+.btn.d{color:var(--red);border-color:#fca5a5;font-size:11px;padding:4px 10px}
+.btn.d:hover{background:var(--red-bg)}
+.btn.s{color:var(--green);border-color:#86efac;font-size:11px;padding:4px 10px}
+.btn.s:hover{background:var(--green-bg)}
+.btn-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+/* TABLE */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:500px}
+th{text-align:left;font-size:11px;color:var(--text2);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--border);background:var(--bg2);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--bg2)}
+/* BADGES */
+.badge{display:inline-block;font-size:11px;padding:3px 8px;border-radius:20px;font-weight:600}
+.badge.paid{background:var(--green-bg);color:var(--green-text)}
+.badge.pending{background:var(--amber-bg);color:var(--amber-text)}
+.badge.overdue{background:var(--red-bg);color:var(--red-text)}
+.badge.info{background:var(--blue-bg);color:var(--blue-text)}
+/* ALERTS */
+.alert{padding:10px 14px;border-radius:var(--radius);font-size:13px;margin-bottom:12px;font-weight:500}
+.alert.w{background:var(--amber-bg);color:var(--amber-text);border-left:3px solid var(--amber)}
+.alert.i{background:var(--blue-bg);color:var(--blue-text);border-left:3px solid var(--blue)}
+.alert.s{background:var(--green-bg);color:var(--green-text);border-left:3px solid var(--green)}
+.alert.d{background:var(--red-bg);color:var(--red-text);border-left:3px solid var(--red)}
+/* DIVIDER */
+.divider{height:1px;background:var(--border);margin:14px 0}
+/* INVOICE PREVIEW */
+.inv-preview{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;font-size:13px}
+/* RECEIPT THUMB */
+.receipt-thumb{width:52px;height:40px;object-fit:cover;border-radius:4px;border:1px solid var(--border);cursor:pointer}
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:200;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal-box{background:var(--bg);border-radius:var(--radius-lg);padding:20px;max-width:90vw;max-height:90vh;overflow:auto}
+.modal-box img{max-width:70vw;max-height:70vh;border-radius:var(--radius)}
+/* CHIPS */
+.chip{display:inline-block;font-size:11px;padding:3px 10px;border-radius:20px;border:1px solid var(--border2);margin:2px;cursor:pointer;color:var(--text2)}
+.chip.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+/* PROGRESS */
+.progress-bar{height:6px;background:var(--bg3);border-radius:3px;overflow:hidden;margin-top:6px}
+.progress-fill{height:100%;border-radius:3px;transition:width 0.4s}
+/* TOAST */
+.toast{position:fixed;bottom:20px;right:20px;background:#1a1a1a;color:#fff;padding:10px 18px;border-radius:var(--radius);font-size:13px;z-index:999;opacity:0;transition:opacity 0.3s;pointer-events:none}
+.toast.show{opacity:1}
+/* SHARE MODAL */
+.share-modal{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:300;display:none;align-items:center;justify-content:center}
+.share-modal.open{display:flex}
+.share-box{background:var(--bg);border-radius:var(--radius-lg);padding:24px;max-width:480px;width:90%}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div>
+    <div class="header-title">Rohan Goel — Business Dashboard</div>
+    <div class="header-sub">FY 2025-26 &nbsp;|&nbsp; All data saved in browser</div>
+  </div>
+  <div class="header-right">
+    <button class="hbtn" onclick="openShare()">Share with CA</button>
+    <button class="hbtn" onclick="exportAll()">Export All CSV</button>
+    <button class="hbtn" onclick="backupData()">Backup</button>
+    <button class="hbtn" onclick="document.getElementById('restore-input').click()">Restore</button>
+    <input type="file" id="restore-input" accept=".json" style="display:none" onchange="restoreData(this)"/>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <button class="nav-tab active" onclick="showTab('dashboard',this)">Dashboard</button>
+  <button class="nav-tab" onclick="showTab('invoice',this)">Invoice</button>
+  <button class="nav-tab" onclick="showTab('income',this)">Income</button>
+  <button class="nav-tab" onclick="showTab('expenses',this)">Expenses</button>
+  <button class="nav-tab" onclick="showTab('salary',this)">Salary</button>
+  <button class="nav-tab" onclick="showTab('reports',this)">Monthly Report</button>
+  <button class="nav-tab" onclick="showTab('tax',this)">Tax Calculator</button>
+  <button class="nav-tab" onclick="showTab('checklist',this)">ITR Checklist</button>
+</div>
+
+<div class="main">
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="section active">
+  <div class="grid5">
+    <div class="metric"><div class="ml">Total Income</div><div class="mv g" id="d-inc">₹0</div></div>
+    <div class="metric"><div class="ml">Total Expenses</div><div class="mv r" id="d-exp">₹0</div></div>
+    <div class="metric"><div class="ml">Salary Paid</div><div class="mv r" id="d-sal">₹0</div></div>
+    <div class="metric"><div class="ml">Net Profit</div><div class="mv" id="d-profit">₹0</div></div>
+    <div class="metric"><div class="ml">Tax Payable</div><div class="mv a" id="d-tax">₹0</div></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">Monthly Summary</div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Month</th><th>Income</th><th>Expenses</th><th>Salary</th><th>Net</th></tr></thead>
+        <tbody id="dash-monthly"><tr><td colspan="5" style="color:var(--text2)">Add records to see data</td></tr></tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Recent Invoices</div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Client</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+        <tbody id="dash-inv"><tr><td colspan="4" style="color:var(--text2)">No invoices yet</td></tr></tbody>
+      </table></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Important Deadlines</div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Task</th><th>Person</th><th>Deadline</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>FY 2024-25 Belated ITR (Rohan)</td><td>Rohan</td><td>ASAP</td><td><span class="badge overdue">Urgent</span></td></tr>
+        <tr><td>FY 2024-25 Belated ITR (Sandeep)</td><td>Sandeep</td><td>ASAP</td><td><span class="badge overdue">Urgent</span></td></tr>
+        <tr><td>Advance Tax Q1 (~₹7,800)</td><td>Rohan</td><td>15 Jun 2026</td><td><span class="badge pending">Upcoming</span></td></tr>
+        <tr><td>ITR Filing — All (FY 2025-26)</td><td>All</td><td>31 Aug 2026</td><td><span class="badge pending">Pending</span></td></tr>
+        <tr><td>Form 67 — Foreign Tax Credit</td><td>Rohan</td><td>Before ITR</td><td><span class="badge info">Pending</span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Tax Limit Tracker (44ADA)</div>
+    <div style="font-size:13px;color:var(--text2);margin-bottom:6px">Taxable income (50% of gross) vs ₹12L limit</div>
+    <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span id="limit-label">₹0 used</span><span id="limit-pct">0% of ₹12L limit</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="limit-bar" style="width:0%;background:var(--green)"></div></div>
+    <div style="font-size:12px;color:var(--text2);margin-top:6px" id="limit-note">Income within safe limits — Tax = ₹0</div>
+  </div>
+</div>
+
+<!-- INVOICE -->
+<div id="invoice" class="section">
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">Create Invoice</div>
+      <div class="form-row t">
+        <div><label>Invoice Number</label><input id="in-num" value="INV-001"/></div>
+        <div><label>Date</label><input type="date" id="in-date"/></div>
+      </div>
+      <div class="form-row t">
+        <div><label>Your Name</label><input id="in-from" value="Rohan Goel"/></div>
+        <div><label>Your PAN</label><input id="in-pan" placeholder="ABCDE1234F"/></div>
+      </div>
+      <div class="form-row"><div><label>Your Address / Bank Details</label><textarea id="in-myaddr" placeholder="132 J&K Block, Laxmi Nagar, Delhi 110092 | Bank: Axis XXXX4181"></textarea></div></div>
+      <div class="divider"></div>
+      <div class="form-row t">
+        <div><label>Client Name</label><input id="in-client" placeholder="Jefferson Bautista"/></div>
+        <div><label>Client Country</label><select id="in-country"><option>India</option><option>USA</option><option>Canada</option><option>UK</option><option>Germany</option><option>Switzerland</option><option>Australia</option><option>Other</option></select></div>
+      </div>
+      <div class="form-row"><div><label>Client Email / Address</label><input id="in-addr" placeholder="client@email.com"/></div></div>
+      <div class="divider"></div>
+      <div style="font-size:13px;font-weight:600;margin-bottom:8px">Items / Services</div>
+      <div style="display:grid;grid-template-columns:2.5fr 1fr 1fr 1fr;gap:6px;font-size:11px;color:var(--text2);padding:0 2px;margin-bottom:4px"><span>Description</span><span>Currency</span><span>Qty</span><span>Rate</span></div>
+      <div id="items-container"></div>
+      <button class="btn sm" onclick="addItem()" style="margin-bottom:12px">+ Add Item</button>
+      <div class="divider"></div>
+      <div class="form-row t">
+        <div><label>SBI TT Rate (1 USD/EUR = ₹?)</label><input type="number" id="in-rate" value="84" oninput="calcInvTotal()"/></div>
+        <div><label>Payment Terms</label><select id="in-terms"><option>Due in 7 days</option><option>Due in 14 days</option><option>Due in 30 days</option><option>Immediate</option></select></div>
+      </div>
+      <div class="form-row"><div><label>Notes</label><textarea id="in-notes" placeholder="Please pay via Wise / Payoneer. Thank you for your business!"></textarea></div></div>
+      <div style="background:var(--bg2);border-radius:var(--radius);padding:12px 14px;margin-bottom:12px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:13px"><span style="color:var(--text2)">Total (foreign currency)</span><span id="inv-sub-f">0.00</span></div>
+        <div style="display:flex;justify-content:space-between;font-weight:700;font-size:16px"><span>Total (INR)</span><span id="inv-total-inr">₹0</span></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn p" onclick="saveAndPreview()">Save & Preview</button>
+        <button class="btn g" onclick="printInvoice()">Print / Download PDF</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Invoice Preview</div>
+      <div class="inv-preview" id="inv-preview-box">
+        <div style="display:flex;justify-content:space-between;margin-bottom:18px">
+          <div><div style="font-size:24px;font-weight:800;color:var(--blue)">INVOICE</div><div style="font-size:12px;color:var(--text2);margin-top:3px" id="p-num">INV-001</div></div>
+          <div style="text-align:right;font-size:12px;color:var(--text2)"><div id="p-date"></div><div id="p-terms" style="margin-top:2px"></div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;font-size:12px">
+          <div><div style="font-weight:600;margin-bottom:4px;font-size:11px;text-transform:uppercase;color:var(--text2)">From</div><div style="font-weight:600" id="p-from">Rohan Goel</div><div id="p-pan" style="color:var(--text2)"></div><div id="p-myaddr" style="color:var(--text2);white-space:pre-line"></div></div>
+          <div><div style="font-weight:600;margin-bottom:4px;font-size:11px;text-transform:uppercase;color:var(--text2)">Bill To</div><div style="font-weight:600" id="p-to">—</div><div id="p-addr" style="color:var(--text2)"></div></div>
+        </div>
+        <table style="margin-bottom:12px">
+          <thead><tr><th style="background:var(--bg2)">Description</th><th style="text-align:center;background:var(--bg2)">Qty</th><th style="text-align:right;background:var(--bg2)">Rate</th><th style="text-align:right;background:var(--bg2)">Amount</th></tr></thead>
+          <tbody id="p-items"><tr><td colspan="4" style="color:var(--text2)">Add items on the left</td></tr></tbody>
+        </table>
+        <div style="text-align:right;font-size:12px;padding-top:8px;border-top:1px solid var(--border)">
+          <div style="color:var(--text2)" id="p-sub-f"></div>
+          <div style="font-size:18px;font-weight:700;color:var(--blue);margin-top:4px" id="p-total">₹0</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:2px" id="p-rate-note"></div>
+        </div>
+        <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:11px;color:var(--text2)" id="p-notes">Payment due in 7 days.</div>
+      </div>
+      <div class="divider"></div>
+      <div style="font-size:13px;font-weight:600;margin-bottom:10px">Saved Invoices</div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>No.</th><th>Client</th><th>INR</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="inv-list"><tr><td colspan="5" style="color:var(--text2)">None saved yet</td></tr></tbody>
+      </table></div>
+    </div>
+  </div>
+</div>
+
+<!-- INCOME -->
+<div id="income" class="section">
+  <div class="card">
+    <div class="card-title">Add Income Record</div>
+    <div class="form-row fo">
+      <div><label>Date</label><input type="date" id="rec-date"/></div>
+      <div><label>Client Name</label><input id="rec-client" placeholder="Rick Mckenzie"/></div>
+      <div><label>Platform</label><select id="rec-plat"><option>Wise</option><option>Payoneer</option><option>PayPal</option><option>Direct Bank Transfer</option><option>Cash</option><option>Other</option></select></div>
+      <div><label>Invoice Ref</label><input id="rec-inv" placeholder="INV-001"/></div>
+    </div>
+    <div class="form-row th">
+      <div><label>Currency</label><select id="rec-curr"><option>USD</option><option>EUR</option><option>CAD</option><option>GBP</option><option>CHF</option><option>INR</option></select></div>
+      <div><label>Amount (foreign)</label><input type="number" id="rec-amt" placeholder="0"/></div>
+      <div><label>SBI TT Rate</label><input type="number" id="rec-rate" placeholder="84"/></div>
+    </div>
+    <div class="form-row t">
+      <div><label>Description / Service</label><input id="rec-desc" placeholder="Video editing — October batch"/></div>
+      <div><label>Receipt / Screenshot (optional)</label><input type="file" id="rec-file" accept="image/*" onchange="handleImg(this,'rec')"/></div>
+    </div>
+    <div id="rec-img-preview"></div>
+    <div class="btn-row">
+      <button class="btn p" onclick="saveRecord()">Add Income</button>
+      <button class="btn" onclick="clearForm('rec')">Clear</button>
+      <button class="btn" onclick="exportCSV('income')">Export CSV</button>
+    </div>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <div class="card-title" style="margin-bottom:0">Income Records</div>
+      <span id="rec-count" style="font-size:12px;color:var(--text2)">0 records</span>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Date</th><th>Client</th><th>Platform</th><th>Invoice</th><th>Curr</th><th>Amount</th><th>Rate</th><th>INR</th><th>Description</th><th>Receipt</th><th></th></tr></thead>
+      <tbody id="rec-table"><tr><td colspan="11" style="color:var(--text2)">No records yet. Add your first income above.</td></tr></tbody>
+    </table></div>
+    <div style="text-align:right;font-size:14px;font-weight:700;margin-top:10px;color:var(--green)" id="rec-total">Total: ₹0</div>
+  </div>
+</div>
+
+<!-- EXPENSES -->
+<div id="expenses" class="section">
+  <div class="card">
+    <div class="card-title">Add Business Expense</div>
+    <div class="form-row fo">
+      <div><label>Date</label><input type="date" id="exp-date"/></div>
+      <div><label>Amount (₹)</label><input type="number" id="exp-amt" placeholder="0"/></div>
+      <div><label>Category</label><select id="exp-cat">
+        <option>Internet Bill</option><option>Software Subscription</option><option>PC / Equipment</option>
+        <option>Mobile Bill</option><option>Travel</option><option>Office / Shop Rent</option>
+        <option>Electricity Bill</option><option>Platform Fees (Wise/Payoneer)</option>
+        <option>Marketing / Ads</option><option>Professional / CA Fees</option><option>Other</option>
+      </select></div>
+      <div><label>GST Invoice?</label><select id="exp-gst"><option>No receipt</option><option>Yes — GST invoice</option><option>Yes — bill without GST</option></select></div>
+    </div>
+    <div class="form-row t">
+      <div><label>Description</label><input id="exp-desc" placeholder="Adobe Photoshop — monthly subscription"/></div>
+      <div><label>Vendor / Paid To</label><input id="exp-vendor" placeholder="Adobe Systems"/></div>
+    </div>
+    <div class="form-row t">
+      <div><label>Payment Mode</label><select id="exp-mode"><option>UPI</option><option>Bank Transfer</option><option>Credit Card</option><option>Cash</option><option>Payoneer</option><option>Wise</option></select></div>
+      <div><label>Bill / Receipt Photo</label><input type="file" id="exp-file" accept="image/*" onchange="handleImg(this,'exp')"/></div>
+    </div>
+    <div id="exp-img-preview"></div>
+    <div class="btn-row">
+      <button class="btn p" onclick="saveExpense()">Add Expense</button>
+      <button class="btn" onclick="clearForm('exp')">Clear</button>
+      <button class="btn" onclick="exportCSV('expense')">Export CSV</button>
+    </div>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+      <div class="card-title" style="margin-bottom:0">Expense Records</div>
+      <div id="exp-chips" style="display:flex;flex-wrap:wrap;gap:4px"></div>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Vendor</th><th>Amount</th><th>GST</th><th>Mode</th><th>Receipt</th><th></th></tr></thead>
+      <tbody id="exp-table"><tr><td colspan="9" style="color:var(--text2)">No expenses yet.</td></tr></tbody>
+    </table></div>
+    <div style="text-align:right;font-size:14px;font-weight:700;margin-top:10px;color:var(--red)" id="exp-total">Total: ₹0</div>
+  </div>
+</div>
+
+<!-- SALARY -->
+<div id="salary" class="section">
+  <div class="alert i">Salary records are for your books. These are deductible as business expenses in Old Tax Regime.</div>
+  <div class="card">
+    <div class="card-title">Add Salary / Payment to Person</div>
+    <div class="form-row fo">
+      <div><label>Date</label><input type="date" id="sal-date"/></div>
+      <div><label>Person Name</label><input id="sal-name" placeholder="Ravi Kumar"/></div>
+      <div><label>Role / Designation</label><input id="sal-role" placeholder="Video Editor"/></div>
+      <div><label>For Month</label><select id="sal-month"><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option><option>January</option><option>February</option><option>March</option></select></div>
+    </div>
+    <div class="form-row th">
+      <div><label>Amount (₹)</label><input type="number" id="sal-amt" placeholder="0"/></div>
+      <div><label>Payment Mode</label><select id="sal-mode"><option>Bank Transfer</option><option>UPI</option><option>Cash</option><option>Cheque</option></select></div>
+      <div><label>Payment Type</label><select id="sal-type"><option>Salary</option><option>Freelance Payment</option><option>Bonus</option><option>Advance</option></select></div>
+    </div>
+    <div class="form-row t">
+      <div><label>Notes</label><input id="sal-notes" placeholder="April 2026 salary — full month"/></div>
+      <div><label>Proof Screenshot</label><input type="file" id="sal-file" accept="image/*" onchange="handleImg(this,'sal')"/></div>
+    </div>
+    <div id="sal-img-preview"></div>
+    <div class="btn-row">
+      <button class="btn p" onclick="saveSalary()">Add Record</button>
+      <button class="btn" onclick="clearForm('sal')">Clear</button>
+      <button class="btn" onclick="exportCSV('salary')">Export CSV</button>
+    </div>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <div class="card-title" style="margin-bottom:0">Salary Records</div>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Date</th><th>Person</th><th>Role</th><th>Month</th><th>Type</th><th>Amount</th><th>Mode</th><th>Notes</th><th>Proof</th><th></th></tr></thead>
+      <tbody id="sal-table"><tr><td colspan="10" style="color:var(--text2)">No records yet.</td></tr></tbody>
+    </table></div>
+    <div style="text-align:right;font-size:14px;font-weight:700;margin-top:10px;color:var(--red)" id="sal-total">Total: ₹0</div>
+  </div>
+</div>
+
+<!-- REPORTS -->
+<div id="reports" class="section">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px">
+      <div class="card-title" style="margin-bottom:0">Monthly Report</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <select id="report-month" onchange="renderReport()" style="width:auto">
+          <option value="all">All Months</option>
+          <option value="01">January</option><option value="02">February</option><option value="03">March</option>
+          <option value="04">April</option><option value="05">May</option><option value="06">June</option>
+          <option value="07">July</option><option value="08">August</option><option value="09">September</option>
+          <option value="10">October</option><option value="11">November</option><option value="12">December</option>
+        </select>
+        <button class="btn g" onclick="printReport()">Print / PDF</button>
+        <button class="btn" onclick="openShare()">Share with CA</button>
+      </div>
+    </div>
+    <div class="grid4">
+      <div class="metric"><div class="ml">Income</div><div class="mv g" id="rm-inc">₹0</div></div>
+      <div class="metric"><div class="ml">Expenses</div><div class="mv r" id="rm-exp">₹0</div></div>
+      <div class="metric"><div class="ml">Salary Paid</div><div class="mv r" id="rm-sal">₹0</div></div>
+      <div class="metric"><div class="ml">Net Profit</div><div class="mv" id="rm-profit">₹0</div></div>
+    </div>
+    <div class="grid2">
+      <div>
+        <div style="font-size:13px;font-weight:600;margin-bottom:8px">Income</div>
+        <div class="table-wrap"><table><thead><tr><th>Date</th><th>Client</th><th>Curr</th><th>INR</th></tr></thead><tbody id="rm-inc-table"><tr><td colspan="4" style="color:var(--text2)">None</td></tr></tbody></table></div>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:600;margin-bottom:8px">Expenses</div>
+        <div class="table-wrap"><table><thead><tr><th>Date</th><th>Category</th><th>Vendor</th><th>₹</th></tr></thead><tbody id="rm-exp-table"><tr><td colspan="4" style="color:var(--text2)">None</td></tr></tbody></table></div>
+      </div>
+    </div>
+    <div style="font-size:13px;font-weight:600;margin:12px 0 8px">Salary Paid</div>
+    <div class="table-wrap"><table><thead><tr><th>Date</th><th>Person</th><th>Role</th><th>Month</th><th>Type</th><th>₹</th></tr></thead><tbody id="rm-sal-table"><tr><td colspan="6" style="color:var(--text2)">None</td></tr></tbody></table></div>
+    <div class="divider"></div>
+    <div style="background:var(--blue-bg);border-radius:var(--radius);padding:12px 14px;font-size:13px" id="report-tax-note"></div>
+  </div>
+</div>
+
+<!-- TAX CALCULATOR -->
+<div id="tax" class="section">
+  <div class="alert i">This calculator uses Section 44ADA (presumptive taxation — 50% deduction). For stocks/US income, consult your CA.</div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">Tax Calculator — FY 2025-26</div>
+      <div class="form-row"><div><label>Total Gross Income from Freelancing (₹)</label><input type="number" id="tc-income" placeholder="1200000" oninput="calcTax()"/></div></div>
+      <div class="form-row"><div><label>Tax Regime</label><select id="tc-regime" onchange="toggleOldFields();calcTax()"><option value="new">New Tax Regime</option><option value="old">Old Tax Regime (80C + NPS)</option></select></div></div>
+      <div id="old-fields" style="display:none">
+        <div class="form-row t">
+          <div><label>80C — PPF / ELSS / LIC (max ₹1.5L)</label><input type="number" id="tc-80c" placeholder="150000" oninput="calcTax()"/></div>
+          <div><label>80CCD(1B) — NPS (max ₹50K)</label><input type="number" id="tc-nps" placeholder="50000" oninput="calcTax()"/></div>
+        </div>
+        <div class="form-row t">
+          <div><label>80D — Health Insurance (max ₹25K)</label><input type="number" id="tc-80d" placeholder="25000" oninput="calcTax()"/></div>
+          <div><label>Other Deductions (₹)</label><input type="number" id="tc-other" placeholder="0" oninput="calcTax()"/></div>
+        </div>
+      </div>
+      <div class="form-row"><div><label>Platform Fees Paid — Wise / Payoneer (₹)</label><input type="number" id="tc-fees" placeholder="40000" oninput="calcTax()"/></div></div>
+      <div class="divider"></div>
+      <table>
+        <tbody id="tax-breakdown">
+          <tr><td style="color:var(--text2)">Gross Income</td><td id="tb-gross" style="text-align:right;font-weight:500">—</td></tr>
+          <tr><td style="color:var(--text2)">Less: 44ADA 50% deduction</td><td id="tb-44ada" style="text-align:right;color:var(--green)">—</td></tr>
+          <tr><td style="color:var(--text2)">Less: Other deductions</td><td id="tb-ded" style="text-align:right;color:var(--green)">—</td></tr>
+          <tr style="border-top:2px solid var(--border)"><td style="font-weight:600">Net Taxable Income</td><td id="tb-taxable" style="text-align:right;font-weight:700">—</td></tr>
+          <tr><td style="color:var(--text2)">Tax (before cess)</td><td id="tb-pretax" style="text-align:right">—</td></tr>
+          <tr><td style="color:var(--text2)">Section 87A Rebate</td><td id="tb-87a" style="text-align:right;color:var(--green)">—</td></tr>
+          <tr><td style="color:var(--text2)">4% Health & Ed. Cess</td><td id="tb-cess" style="text-align:right">—</td></tr>
+          <tr style="border-top:2px solid var(--border)"><td style="font-weight:700;font-size:15px">FINAL TAX PAYABLE</td><td id="tb-final" style="text-align:right;font-weight:800;font-size:16px;color:var(--green)">—</td></tr>
+        </tbody>
+      </table>
+      <div id="tax-advice" class="alert s" style="margin-top:12px">Enter your income to get result.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Tax Slab Reference — FY 2025-26</div>
+      <div style="font-size:13px;font-weight:600;margin-bottom:8px;color:var(--blue)">New Tax Regime</div>
+      <table style="margin-bottom:16px">
+        <thead><tr><th>Income Slab</th><th>Rate</th></tr></thead>
+        <tbody>
+          <tr><td>₹0 – ₹4,00,000</td><td>0%</td></tr>
+          <tr><td>₹4,00,001 – ₹8,00,000</td><td>5%</td></tr>
+          <tr><td>₹8,00,001 – ₹12,00,000</td><td>10%</td></tr>
+          <tr><td>₹12,00,001 – ₹16,00,000</td><td>15%</td></tr>
+          <tr><td>₹16,00,001 – ₹20,00,000</td><td>20%</td></tr>
+          <tr><td>Above ₹20,00,000</td><td>30%</td></tr>
+          <tr style="background:var(--green-bg)"><td colspan="2" style="color:var(--green-text);font-weight:600">87A Rebate: Tax = ₹0 if income ≤ ₹12L</td></tr>
+        </tbody>
+      </table>
+      <div style="font-size:13px;font-weight:600;margin-bottom:8px;color:var(--blue)">Old Tax Regime</div>
+      <table>
+        <thead><tr><th>Income Slab</th><th>Rate</th></tr></thead>
+        <tbody>
+          <tr><td>₹0 – ₹2,50,000</td><td>0%</td></tr>
+          <tr><td>₹2,50,001 – ₹5,00,000</td><td>5%</td></tr>
+          <tr><td>₹5,00,001 – ₹10,00,000</td><td>20%</td></tr>
+          <tr><td>Above ₹10,00,000</td><td>30%</td></tr>
+          <tr style="background:var(--green-bg)"><td colspan="2" style="color:var(--green-text);font-weight:600">87A Rebate: Tax = ₹0 if income ≤ ₹5L</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKLIST -->
+<div id="checklist" class="section">
+  <div class="alert d">FY 2024-25 belated ITR still pending for Rohan + Sandeep — file with CA immediately!</div>
+  <div class="grid2">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <div class="card-title" style="margin-bottom:0">ITR Filing Checklist</div>
+        <span id="cl-progress" style="font-size:12px;color:var(--text2)">0 / 11 done</span>
+      </div>
+      <div class="progress-bar" style="margin-bottom:14px"><div class="progress-fill" id="cl-bar" style="width:0%;background:var(--blue)"></div></div>
+      <div id="cl-items"></div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="card-title">ITR Form Guide</div>
+        <table>
+          <thead><tr><th>Person</th><th>Form</th><th>Reason</th><th>Tax</th></tr></thead>
+          <tbody>
+            <tr><td>Karan</td><td><span class="badge info">ITR-4</span></td><td>Freelance, no foreign assets</td><td style="color:var(--green);font-weight:600">₹0</td></tr>
+            <tr><td>Rohan</td><td><span class="badge info">ITR-2</span></td><td>US stocks + foreign assets</td><td style="color:var(--amber);font-weight:600">~₹52K</td></tr>
+            <tr><td>Sandeep</td><td><span class="badge info">ITR-4</span></td><td>PayPal income only</td><td style="color:var(--green);font-weight:600">₹0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">Documents to Collect</div>
+        <table>
+          <tbody>
+            <tr><td style="color:var(--text2)">Wise annual statement</td><td>Wise app → Statements</td></tr>
+            <tr><td style="color:var(--text2)">Payoneer statement</td><td>Payoneer → Reports</td></tr>
+            <tr><td style="color:var(--text2)">Groww P&L report</td><td>Groww app → Reports</td></tr>
+            <tr><td style="color:var(--text2)">IndMoney Form 67</td><td>IndMoney → Tax Reports</td></tr>
+            <tr><td style="color:var(--text2)">AIS / Form 26AS</td><td>incometax.gov.in</td></tr>
+            <tr><td style="color:var(--text2)">Bank statements</td><td>Bank app / branch</td></tr>
+            <tr><td style="color:var(--text2)">SBI TT rates</td><td>officialforexrates.com</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end main -->
+
+<!-- IMAGE MODAL -->
+<div class="modal-overlay" id="img-modal" onclick="closeModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div style="display:flex;justify-content:space-between;margin-bottom:12px">
+      <div style="font-weight:600">Receipt / Proof</div>
+      <button class="btn sm" onclick="closeModal()">Close</button>
+    </div>
+    <img id="modal-img" src="" alt="Receipt"/>
+  </div>
+</div>
+
+<!-- SHARE MODAL -->
+<div class="share-modal" id="share-modal">
+  <div class="share-box">
+    <div style="font-size:16px;font-weight:700;margin-bottom:14px">Share with CA</div>
+    <div class="alert i" style="margin-bottom:14px">This exports all your data as separate CSV files which you can email or WhatsApp to your CA.</div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <button class="btn p" onclick="exportCSV('income');toast('Income CSV downloaded!')">Download Income Records CSV</button>
+      <button class="btn p" onclick="exportCSV('expense');toast('Expense CSV downloaded!')">Download Expense Records CSV</button>
+      <button class="btn p" onclick="exportCSV('salary');toast('Salary CSV downloaded!')">Download Salary Records CSV</button>
+      <button class="btn p" onclick="exportCSV('invoices');toast('Invoices CSV downloaded!')">Download Invoices CSV</button>
+      <button class="btn g" onclick="exportAll();toast('All data exported!')">Download ALL Data (Single File)</button>
+      <button class="btn" onclick="printReport()">Print Full Report as PDF</button>
+    </div>
+    <div class="divider"></div>
+    <button class="btn d" onclick="closeShare()">Close</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── STATE ────────────────────────────────────────────────
+let invoices=[], records=[], expenses=[], salaries=[];
+let imgs={rec:null, exp:null, sal:null};
+let expFilter='all';
+
+const clData=[
+  {t:"File FY24-25 Belated ITR — Rohan",p:"Rohan",d:"ASAP",done:false},
+  {t:"File FY24-25 Belated ITR — Sandeep",p:"Sandeep",d:"ASAP",done:false},
+  {t:"Pay Advance Tax Q1 (~₹7,800)",p:"Rohan",d:"15 Jun 2026",done:false},
+  {t:"Collect Wise annual statement",p:"Karan+Rohan",d:"Before filing",done:false},
+  {t:"Collect Groww P&L report",p:"Rohan",d:"Before filing",done:false},
+  {t:"Get IndMoney Form 67",p:"Rohan",d:"Before filing",done:false},
+  {t:"Check AIS on incometax.gov.in",p:"All",d:"Before filing",done:false},
+  {t:"Decide Old vs New Regime (Rohan)",p:"Rohan",d:"Before filing",done:false},
+  {t:"File ITR-4 — Karan",p:"Karan",d:"31 Aug 2026",done:false},
+  {t:"File ITR-2 — Rohan",p:"Rohan",d:"31 Aug 2026",done:false},
+  {t:"File ITR-4 — Sandeep",p:"Sandeep",d:"31 Aug 2026",done:false},
+];
+
+const MONTHS=['01','02','03','04','05','06','07','08','09','10','11','12'];
+const MNAMES=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+// ─── STORAGE ─────────────────────────────────────────────
+function save(){
+  try{
+    localStorage.setItem('rg_invoices',JSON.stringify(invoices));
+    localStorage.setItem('rg_records',JSON.stringify(records));
+    localStorage.setItem('rg_expenses',JSON.stringify(expenses));
+    localStorage.setItem('rg_salaries',JSON.stringify(salaries));
+    localStorage.setItem('rg_checklist',JSON.stringify(clData));
+  }catch(e){toast('Storage full — export your data!');}
+}
+function load(){
+  try{
+    invoices=JSON.parse(localStorage.getItem('rg_invoices')||'[]');
+    records=JSON.parse(localStorage.getItem('rg_records')||'[]');
+    expenses=JSON.parse(localStorage.getItem('rg_expenses')||'[]');
+    salaries=JSON.parse(localStorage.getItem('rg_salaries')||'[]');
+    const saved=JSON.parse(localStorage.getItem('rg_checklist')||'null');
+    if(saved)saved.forEach((s,i)=>{if(clData[i])clData[i].done=s.done;});
+  }catch(e){}
+}
+
+// ─── UTILS ───────────────────────────────────────────────
+function fmt(n){return '₹'+Math.round(n).toLocaleString('en-IN')}
+function today(){return new Date().toISOString().split('T')[0]}
+function gm(date){return date?date.substr(5,2):''}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+function openModal(src){document.getElementById('modal-img').src=src;document.getElementById('img-modal').classList.add('open');}
+function closeModal(){document.getElementById('img-modal').classList.remove('open');}
+function openShare(){document.getElementById('share-modal').classList.add('open');}
+function closeShare(){document.getElementById('share-modal').classList.remove('open');}
+
+function showTab(t,btn){
+  document.querySelectorAll('.nav-tab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  document.getElementById(t).classList.add('active');
+  if(t==='reports')renderReport();
+  if(t==='dashboard')renderDashboard();
+  if(t==='tax')calcTax();
+}
+
+function handleImg(input,key){
+  if(input.files[0]){
+    const r=new FileReader();
+    r.onload=e=>{
+      imgs[key]=e.target.result;
+      const prev=document.getElementById(key+'-img-preview');
+      if(prev)prev.innerHTML=`<img src="${e.target.result}" style="height:60px;border-radius:4px;border:1px solid var(--border);margin-top:6px"/>`;
+    };
+    r.readAsDataURL(input.files[0]);
+  }
+}
+
+// ─── INVOICE ─────────────────────────────────────────────
+function addItem(){
+  const c=document.getElementById('items-container');
+  const d=document.createElement('div');
+  d.style.cssText='display:grid;grid-template-columns:2.5fr 1fr 1fr 1fr;gap:6px;margin-bottom:6px';
+  d.innerHTML=`<input placeholder="e.g. Video editing — 5 videos" class="i-desc"/><select class="i-curr"><option>USD</option><option>EUR</option><option>CAD</option><option>GBP</option><option>CHF</option><option>INR</option></select><input type="number" value="1" min="0" class="i-qty" oninput="calcInvTotal()"/><input type="number" placeholder="0" min="0" class="i-rate" oninput="calcInvTotal()"/>`;
+  c.appendChild(d);
+}
+
+function calcInvTotal(){
+  let total=0;
+  const qtys=document.querySelectorAll('.i-qty');
+  const rates=document.querySelectorAll('.i-rate');
+  qtys.forEach((q,i)=>total+=(parseFloat(q.value)||0)*(parseFloat(rates[i]?.value)||0));
+  const rate=parseFloat(document.getElementById('in-rate').value)||1;
+  document.getElementById('inv-sub-f').textContent=total.toFixed(2);
+  document.getElementById('inv-total-inr').textContent=fmt(total*rate);
+}
+
+function saveAndPreview(){
+  const num=document.getElementById('in-num').value;
+  const date=document.getElementById('in-date').value;
+  const from=document.getElementById('in-from').value;
+  const pan=document.getElementById('in-pan').value;
+  const myaddr=document.getElementById('in-myaddr').value;
+  const client=document.getElementById('in-client').value;
+  const country=document.getElementById('in-country').value;
+  const addr=document.getElementById('in-addr').value;
+  const rate=parseFloat(document.getElementById('in-rate').value)||1;
+  const terms=document.getElementById('in-terms').value;
+  const notes=document.getElementById('in-notes').value;
+  const descs=[...document.querySelectorAll('.i-desc')].map(i=>i.value);
+  const qtys=[...document.querySelectorAll('.i-qty')].map(i=>parseFloat(i.value)||0);
+  const rates=[...document.querySelectorAll('.i-rate')].map(i=>parseFloat(i.value)||0);
+  const currs=[...document.querySelectorAll('.i-curr')].map(i=>i.value);
+  let total=0,rows='';
+  descs.forEach((d,i)=>{const sub=qtys[i]*rates[i];total+=sub;rows+=`<tr><td>${d||'Service'}</td><td style="text-align:center">${qtys[i]}</td><td style="text-align:right">${currs[i]} ${rates[i].toFixed(2)}</td><td style="text-align:right">${currs[i]} ${sub.toFixed(2)}</td></tr>`;});
+  document.getElementById('p-num').textContent=num;
+  document.getElementById('p-date').textContent=date;
+  document.getElementById('p-terms').textContent=terms;
+  document.getElementById('p-from').textContent=from;
+  document.getElementById('p-pan').textContent=pan?'PAN: '+pan:'';
+  document.getElementById('p-myaddr').textContent=myaddr;
+  document.getElementById('p-to').textContent=client+(country?', '+country:'');
+  document.getElementById('p-addr').textContent=addr;
+  document.getElementById('p-items').innerHTML=rows||'<tr><td colspan="4" style="color:var(--text2)">No items</td></tr>';
+  const curr=currs[0]||'USD';
+  document.getElementById('p-sub-f').textContent=curr+' '+total.toFixed(2);
+  document.getElementById('p-total').textContent=fmt(total*rate);
+  document.getElementById('p-rate-note').textContent='Rate: 1 '+curr+' = ₹'+rate;
+  document.getElementById('p-notes').textContent=notes||'Payment due in 7 days.';
+  const inv={num,date,client,curr,total,inr:total*rate,status:'pending',desc:descs.join(', ')};
+  const idx=invoices.findIndex(i=>i.num===num);
+  if(idx>=0)invoices[idx]=inv;else invoices.unshift(inv);
+  renderInvList();renderDashboard();save();
+  toast('Invoice saved!');
+}
+
+function printInvoice(){
+  saveAndPreview();
+  const content=document.getElementById('inv-preview-box').innerHTML;
+  const w=window.open('','_blank');
+  w.document.write(`<!DOCTYPE html><html><head><title>Invoice</title><style>
+    body{font-family:-apple-system,sans-serif;padding:48px;max-width:720px;margin:auto;color:#1a1a1a}
+    table{width:100%;border-collapse:collapse;font-size:13px}
+    th{text-align:left;font-size:11px;color:#666;border-bottom:1px solid #eee;padding:8px;background:#f8f8f8}
+    td{padding:8px;border-bottom:1px solid #f0f0f0}
+    @media print{body{padding:20px}}
+  </style></head><body>${content}
+  <script>window.onload=function(){window.print()}<\/script></body></html>`);
+  w.document.close();
+}
+
+function renderInvList(){
+  const el=document.getElementById('inv-list');
+  if(!invoices.length){el.innerHTML='<tr><td colspan="5" style="color:var(--text2)">None saved yet</td></tr>';return;}
+  el.innerHTML=invoices.map((inv,i)=>`<tr>
+    <td>${inv.num}</td><td>${inv.client}</td><td>${fmt(inv.inr)}</td>
+    <td><span class="badge ${inv.status}">${inv.status}</span></td>
+    <td style="white-space:nowrap">
+      <button class="btn s" onclick="markPaid(${i})">Mark Paid</button>
+      <button class="btn d" onclick="delInv(${i})">Del</button>
+    </td>
+  </tr>`).join('');
+}
+function markPaid(i){invoices[i].status='paid';renderInvList();renderDashboard();save();toast('Marked as paid!');}
+function delInv(i){if(confirm('Delete this invoice?')){invoices.splice(i,1);renderInvList();renderDashboard();save();}}
+
+// ─── INCOME ──────────────────────────────────────────────
+function saveRecord(){
+  const amt=parseFloat(document.getElementById('rec-amt').value)||0;
+  const rate=parseFloat(document.getElementById('rec-rate').value)||1;
+  if(!document.getElementById('rec-client').value){toast('Please enter client name');return;}
+  records.unshift({
+    date:document.getElementById('rec-date').value,
+    client:document.getElementById('rec-client').value,
+    platform:document.getElementById('rec-plat').value,
+    invRef:document.getElementById('rec-inv').value,
+    curr:document.getElementById('rec-curr').value,
+    amt,rate,inr:amt*rate,
+    desc:document.getElementById('rec-desc').value,
+    img:imgs.rec
+  });
+  imgs.rec=null;renderRec();renderDashboard();save();clearForm('rec');toast('Income record added!');
+}
+
+function renderRec(){
+  const tb=document.getElementById('rec-table');
+  let tot=0;
+  if(!records.length){tb.innerHTML='<tr><td colspan="11" style="color:var(--text2)">No records yet.</td></tr>';document.getElementById('rec-total').textContent='Total: ₹0';document.getElementById('rec-count').textContent='0 records';return;}
+  tb.innerHTML=records.map((r,i)=>{tot+=r.inr;return`<tr>
+    <td style="white-space:nowrap">${r.date}</td><td><strong>${r.client}</strong></td><td>${r.platform}</td>
+    <td style="color:var(--text2)">${r.invRef||'—'}</td><td>${r.curr}</td>
+    <td>${r.amt.toFixed(2)}</td><td>₹${r.rate}</td>
+    <td style="font-weight:600;color:var(--green)">${fmt(r.inr)}</td>
+    <td style="color:var(--text2);max-width:140px;overflow:hidden;text-overflow:ellipsis">${r.desc||'—'}</td>
+    <td>${r.img?`<img class="receipt-thumb" src="${r.img}" onclick="openModal('${r.img}')" title="View receipt"/>`:'—'}</td>
+    <td><button class="btn d" onclick="delRec(${i})">Del</button></td>
+  </tr>`;}).join('');
+  document.getElementById('rec-total').textContent='Total: '+fmt(tot);
+  document.getElementById('rec-count').textContent=records.length+' records';
+}
+function delRec(i){if(confirm('Delete this record?')){records.splice(i,1);renderRec();renderDashboard();save();}}
+
+// ─── EXPENSES ────────────────────────────────────────────
+function saveExpense(){
+  if(!document.getElementById('exp-amt').value){toast('Please enter amount');return;}
+  expenses.unshift({
+    date:document.getElementById('exp-date').value,
+    amt:parseFloat(document.getElementById('exp-amt').value)||0,
+    cat:document.getElementById('exp-cat').value,
+    gst:document.getElementById('exp-gst').value,
+    desc:document.getElementById('exp-desc').value,
+    vendor:document.getElementById('exp-vendor').value,
+    mode:document.getElementById('exp-mode').value,
+    img:imgs.exp
+  });
+  imgs.exp=null;renderExp();renderDashboard();save();clearForm('exp');toast('Expense added!');
+}
+
+function renderExp(){
+  const cats=['all',...new Set(expenses.map(e=>e.cat))];
+  document.getElementById('exp-chips').innerHTML=cats.map(c=>`<span class="chip${c===expFilter?' active':''}" onclick="expFilter='${c}';renderExp()">${c==='all'?'All Categories':c}</span>`).join('');
+  const filtered=expFilter==='all'?expenses:expenses.filter(e=>e.cat===expFilter);
+  const tb=document.getElementById('exp-table');
+  let tot=0;
+  if(!filtered.length){tb.innerHTML='<tr><td colspan="9" style="color:var(--text2)">No expenses.</td></tr>';document.getElementById('exp-total').textContent='Total: ₹0';return;}
+  tb.innerHTML=filtered.map((e,i)=>{tot+=e.amt;const realIdx=expenses.indexOf(e);return`<tr>
+    <td style="white-space:nowrap">${e.date}</td><td><strong>${e.cat}</strong></td>
+    <td style="color:var(--text2)">${e.desc||'—'}</td><td>${e.vendor||'—'}</td>
+    <td style="font-weight:600;color:var(--red)">${fmt(e.amt)}</td>
+    <td style="font-size:11px;color:var(--text2)">${e.gst}</td><td>${e.mode}</td>
+    <td>${e.img?`<img class="receipt-thumb" src="${e.img}" onclick="openModal('${e.img}')" title="View receipt"/>`:'—'}</td>
+    <td><button class="btn d" onclick="delExp(${realIdx})">Del</button></td>
+  </tr>`;}).join('');
+  document.getElementById('exp-total').textContent='Total filtered: '+fmt(tot);
+}
+function delExp(i){if(confirm('Delete?')){expenses.splice(i,1);renderExp();renderDashboard();save();}}
+
+// ─── SALARY ──────────────────────────────────────────────
+function saveSalary(){
+  if(!document.getElementById('sal-name').value||!document.getElementById('sal-amt').value){toast('Please enter name and amount');return;}
+  salaries.unshift({
+    date:document.getElementById('sal-date').value,
+    name:document.getElementById('sal-name').value,
+    role:document.getElementById('sal-role').value,
+    month:document.getElementById('sal-month').value,
+    type:document.getElementById('sal-type').value,
+    amt:parseFloat(document.getElementById('sal-amt').value)||0,
+    mode:document.getElementById('sal-mode').value,
+    notes:document.getElementById('sal-notes').value,
+    img:imgs.sal
+  });
+  imgs.sal=null;renderSal();renderDashboard();save();clearForm('sal');toast('Salary record added!');
+}
+
+function renderSal(){
+  const tb=document.getElementById('sal-table');
+  let tot=0;
+  if(!salaries.length){tb.innerHTML='<tr><td colspan="10" style="color:var(--text2)">No records yet.</td></tr>';document.getElementById('sal-total').textContent='Total: ₹0';return;}
+  tb.innerHTML=salaries.map((s,i)=>{tot+=s.amt;return`<tr>
+    <td style="white-space:nowrap">${s.date}</td><td><strong>${s.name}</strong></td>
+    <td style="color:var(--text2)">${s.role||'—'}</td><td>${s.month}</td>
+    <td><span class="badge info">${s.type}</span></td>
+    <td style="font-weight:600;color:var(--red)">${fmt(s.amt)}</td>
+    <td>${s.mode}</td><td style="color:var(--text2)">${s.notes||'—'}</td>
+    <td>${s.img?`<img class="receipt-thumb" src="${s.img}" onclick="openModal('${s.img}')" title="View proof"/>`:'—'}</td>
+    <td><button class="btn d" onclick="delSal(${i})">Del</button></td>
+  </tr>`;}).join('');
+  document.getElementById('sal-total').textContent='Total: '+fmt(tot);
+}
+function delSal(i){if(confirm('Delete?')){salaries.splice(i,1);renderSal();renderDashboard();save();}}
+
+// ─── CLEAR FORMS ─────────────────────────────────────────
+function clearForm(prefix){
+  const fields={
+    rec:['rec-date','rec-client','rec-amt','rec-rate','rec-desc','rec-inv'],
+    exp:['exp-date','exp-amt','exp-desc','exp-vendor'],
+    sal:['sal-date','sal-name','sal-role','sal-amt','sal-notes']
+  };
+  (fields[prefix]||[]).forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  imgs[prefix]=null;
+  const prev=document.getElementById(prefix+'-img-preview');
+  if(prev)prev.innerHTML='';
+  if(prefix==='rec')document.getElementById('rec-date').value=today();
+  if(prefix==='exp')document.getElementById('exp-date').value=today();
+  if(prefix==='sal')document.getElementById('sal-date').value=today();
+}
+
+// ─── DASHBOARD ───────────────────────────────────────────
+function renderDashboard(){
+  const totalInc=records.reduce((a,r)=>a+r.inr,0);
+  const totalExp=expenses.reduce((a,e)=>a+e.amt,0);
+  const totalSal=salaries.reduce((a,s)=>a+s.amt,0);
+  const profit=totalInc-totalExp-totalSal;
+  const taxable=totalInc*0.5;
+  let tax=0;
+  if(taxable>400000)tax+=(Math.min(taxable,800000)-400000)*0.05;
+  if(taxable>800000)tax+=(Math.min(taxable,1200000)-800000)*0.10;
+  if(taxable>1200000)tax+=(Math.min(taxable,1600000)-1200000)*0.15;
+  if(taxable<=1200000)tax=0;
+  document.getElementById('d-inc').textContent=fmt(totalInc);
+  document.getElementById('d-exp').textContent=fmt(totalExp);
+  document.getElementById('d-sal').textContent=fmt(totalSal);
+  document.getElementById('d-profit').textContent=fmt(profit);
+  document.getElementById('d-profit').className='mv'+(profit>=0?' g':' r');
+  document.getElementById('d-tax').textContent=tax===0?'₹0 (ZERO!)':fmt(tax);
+  const pct=Math.min(100,Math.round(taxable/1200000*100));
+  document.getElementById('limit-label').textContent=fmt(taxable)+' used';
+  document.getElementById('limit-pct').textContent=pct+'% of ₹12L limit';
+  document.getElementById('limit-bar').style.width=pct+'%';
+  document.getElementById('limit-bar').style.background=pct>90?'var(--red)':pct>70?'var(--amber)':'var(--green)';
+  document.getElementById('limit-note').textContent=taxable<=1200000?'Income within safe limits — Tax = ₹0 (Section 87A rebate applies!)':'WARNING: Taxable income above ₹12L — tax will apply!';
+  const invEl=document.getElementById('dash-inv');
+  invEl.innerHTML=invoices.length?invoices.slice(0,6).map(inv=>`<tr><td>${inv.client}</td><td>${fmt(inv.inr)}</td><td><span class="badge ${inv.status}">${inv.status}</span></td><td><button class="btn s" onclick="markPaid(${invoices.indexOf(inv)})" style="font-size:10px;padding:2px 8px">Paid</button></td></tr>`).join(''):'<tr><td colspan="4" style="color:var(--text2)">No invoices yet</td></tr>';
+  const byMonth={};
+  records.forEach(r=>{const m=gm(r.date);if(m){if(!byMonth[m])byMonth[m]={inc:0,exp:0,sal:0};byMonth[m].inc+=r.inr;}});
+  expenses.forEach(e=>{const m=gm(e.date);if(m){if(!byMonth[m])byMonth[m]={inc:0,exp:0,sal:0};byMonth[m].exp+=e.amt;}});
+  salaries.forEach(s=>{const m=gm(s.date);if(m){if(!byMonth[m])byMonth[m]={inc:0,exp:0,sal:0};byMonth[m].sal+=s.amt;}});
+  const mEl=document.getElementById('dash-monthly');
+  const mKeys=Object.keys(byMonth).sort();
+  mEl.innerHTML=mKeys.length?mKeys.map(m=>{const d=byMonth[m];const net=d.inc-d.exp-d.sal;return`<tr><td><strong>${MNAMES[parseInt(m)-1]}</strong></td><td style="color:var(--green)">${fmt(d.inc)}</td><td style="color:var(--red)">${fmt(d.exp)}</td><td style="color:var(--red)">${fmt(d.sal)}</td><td style="color:${net>=0?'var(--green)':'var(--red)'};font-weight:600">${fmt(net)}</td></tr>`;}).join(''):'<tr><td colspan="5" style="color:var(--text2)">Add income/expense records to see monthly data</td></tr>';
+}
+
+// ─── REPORT ──────────────────────────────────────────────
+function renderReport(){
+  const m=document.getElementById('report-month').value;
+  const fi=m==='all'?records:records.filter(r=>gm(r.date)===m);
+  const fe=m==='all'?expenses:expenses.filter(e=>gm(e.date)===m);
+  const fs=m==='all'?salaries:salaries.filter(s=>gm(s.date)===m);
+  const inc=fi.reduce((a,r)=>a+r.inr,0);
+  const exp=fe.reduce((a,e)=>a+e.amt,0);
+  const sal=fs.reduce((a,s)=>a+s.amt,0);
+  const profit=inc-exp-sal;
+  document.getElementById('rm-inc').textContent=fmt(inc);
+  document.getElementById('rm-exp').textContent=fmt(exp);
+  document.getElementById('rm-sal').textContent=fmt(sal);
+  document.getElementById('rm-profit').textContent=fmt(profit);
+  document.getElementById('rm-profit').className='mv'+(profit>=0?' g':' r');
+  document.getElementById('rm-inc-table').innerHTML=fi.length?fi.map(r=>`<tr><td>${r.date}</td><td>${r.client}</td><td>${r.curr}</td><td style="font-weight:600;color:var(--green)">${fmt(r.inr)}</td></tr>`).join(''):'<tr><td colspan="4" style="color:var(--text2)">None</td></tr>';
+  document.getElementById('rm-exp-table').innerHTML=fe.length?fe.map(e=>`<tr><td>${e.date}</td><td>${e.cat}</td><td>${e.vendor||'—'}</td><td style="font-weight:600;color:var(--red)">${fmt(e.amt)}</td></tr>`).join(''):'<tr><td colspan="4" style="color:var(--text2)">None</td></tr>';
+  document.getElementById('rm-sal-table').innerHTML=fs.length?fs.map(s=>`<tr><td>${s.date}</td><td>${s.name}</td><td>${s.role||'—'}</td><td>${s.month}</td><td><span class="badge info">${s.type}</span></td><td style="font-weight:600;color:var(--red)">${fmt(s.amt)}</td></tr>`).join(''):'<tr><td colspan="6" style="color:var(--text2)">None</td></tr>';
+  const taxable=inc*0.5;
+  const mn=document.getElementById('report-month');
+  const mname=mn.options[mn.selectedIndex].text;
+  document.getElementById('report-tax-note').innerHTML=`<strong>${mname} Summary</strong> &nbsp;|&nbsp; Gross: <strong>${fmt(inc)}</strong> &nbsp;|&nbsp; 44ADA taxable (50%): <strong>${fmt(taxable)}</strong> &nbsp;|&nbsp; Net Profit: <strong style="color:${profit>=0?'var(--green)':'var(--red)'}">${fmt(profit)}</strong>`;
+}
+
+function printReport(){
+  renderReport();
+  const mn=document.getElementById('report-month');
+  const mname=mn.options[mn.selectedIndex].text;
+  const inc=document.getElementById('rm-inc').textContent;
+  const exp=document.getElementById('rm-exp').textContent;
+  const sal=document.getElementById('rm-sal').textContent;
+  const profit=document.getElementById('rm-profit').textContent;
+  const w=window.open('','_blank');
+  w.document.write(`<!DOCTYPE html><html><head><title>Report — ${mname}</title><style>
+    body{font-family:-apple-system,sans-serif;padding:40px;color:#1a1a1a;font-size:13px}
+    h1{font-size:20px;margin-bottom:6px;color:#2563eb}h2{font-size:14px;margin:20px 0 8px;color:#374151}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+    .metric{background:#f8f9fa;padding:14px;border-radius:8px}.ml{font-size:11px;color:#666;margin-bottom:4px}.mv{font-size:18px;font-weight:700}
+    table{width:100%;border-collapse:collapse;margin-bottom:20px}
+    th{text-align:left;font-size:11px;color:#666;border-bottom:1px solid #e5e7eb;padding:8px;background:#f8f9fa}
+    td{padding:8px;border-bottom:1px solid #f0f0f0}
+    .note{background:#eff6ff;padding:12px 14px;border-radius:8px;color:#1d4ed8;font-size:13px}
+    @media print{body{padding:20px}}
+  </style></head><body>
+  <h1>Business Report — ${mname} | FY 2025-26</h1>
+  <p style="color:#666;margin-bottom:20px">Rohan Goel &nbsp;|&nbsp; Generated: ${new Date().toLocaleDateString('en-IN')}</p>
+  <div class="grid">
+    <div class="metric"><div class="ml">INCOME</div><div class="mv" style="color:#16a34a">${inc}</div></div>
+    <div class="metric"><div class="ml">EXPENSES</div><div class="mv" style="color:#dc2626">${exp}</div></div>
+    <div class="metric"><div class="ml">SALARY PAID</div><div class="mv" style="color:#dc2626">${sal}</div></div>
+    <div class="metric"><div class="ml">NET PROFIT</div><div class="mv">${profit}</div></div>
+  </div>
+  <h2>Income Details</h2>${document.getElementById('rm-inc-table').closest('table').outerHTML}
+  <h2>Expense Details</h2>${document.getElementById('rm-exp-table').closest('table').outerHTML}
+  <h2>Salary Paid</h2>${document.getElementById('rm-sal-table').closest('table').outerHTML}
+  <div class="note">${document.getElementById('report-tax-note').innerHTML}</div>
+  <p style="margin-top:20px;font-size:11px;color:#999">This report is for your records. Consult a CA for final ITR filing.</p>
+  <script>window.onload=function(){window.print()}<\/script></body></html>`);
+  w.document.close();
+}
+
+// ─── TAX CALCULATOR ──────────────────────────────────────
+function toggleOldFields(){
+  document.getElementById('old-fields').style.display=document.getElementById('tc-regime').value==='old'?'block':'none';
+}
+function calcTax(){
+  const income=parseFloat(document.getElementById('tc-income').value)||0;
+  const regime=document.getElementById('tc-regime').value;
+  const fees=parseFloat(document.getElementById('tc-fees').value)||0;
+  const gross=income;
+  const d44=gross*0.5;
+  let ded=fees;
+  if(regime==='old'){
+    ded+=Math.min(parseFloat(document.getElementById('tc-80c')?.value)||0,150000);
+    ded+=Math.min(parseFloat(document.getElementById('tc-nps')?.value)||0,50000);
+    ded+=Math.min(parseFloat(document.getElementById('tc-80d')?.value)||0,25000);
+    ded+=Math.min(parseFloat(document.getElementById('tc-other')?.value)||0,999999);
+    ded+=50000;
+  } else {
+    ded+=75000;
+  }
+  const taxable=Math.max(0,d44-ded);
+  let tax=0;
+  if(regime==='new'){
+    if(taxable>400000)tax+=(Math.min(taxable,800000)-400000)*0.05;
+    if(taxable>800000)tax+=(Math.min(taxable,1200000)-800000)*0.10;
+    if(taxable>1200000)tax+=(Math.min(taxable,1600000)-1200000)*0.15;
+    if(taxable>1600000)tax+=(Math.min(taxable,2000000)-1600000)*0.20;
+    if(taxable>2000000)tax+=(taxable-2000000)*0.30;
+    if(taxable<=1200000)tax=0;
+  } else {
+    if(taxable>250000)tax+=(Math.min(taxable,500000)-250000)*0.05;
+    if(taxable>500000)tax+=(Math.min(taxable,1000000)-500000)*0.20;
+    if(taxable>1000000)tax+=(taxable-1000000)*0.30;
+    if(taxable<=500000)tax=0;
+  }
+  const cess=tax>0?Math.round(tax*0.04):0;
+  const final=tax>0?Math.round(tax+cess):0;
+  document.getElementById('tb-gross').textContent=fmt(gross);
+  document.getElementById('tb-44ada').textContent='(-) '+fmt(d44);
+  document.getElementById('tb-ded').textContent='(-) '+fmt(ded);
+  document.getElementById('tb-taxable').textContent=fmt(taxable);
+  document.getElementById('tb-pretax').textContent=fmt(tax);
+  document.getElementById('tb-87a').textContent=final===0&&income>0?'Applied — Tax = ₹0!':'N/A';
+  document.getElementById('tb-cess').textContent=fmt(cess);
+  document.getElementById('tb-final').textContent=fmt(final);
+  document.getElementById('tb-final').style.color=final===0?'var(--green)':'var(--amber)';
+  const adv=document.getElementById('tax-advice');
+  if(!income){adv.textContent='Enter your gross income above to calculate.';adv.className='alert i';return;}
+  if(final===0){adv.textContent='Tax = ZERO! Section 87A rebate applies. File ITR still — it is mandatory!';adv.className='alert s';}
+  else if(regime==='new'&&final>0){adv.textContent='Tip: Switch to Old Regime and invest in PPF/ELSS (80C) + NPS to reduce your tax significantly!';adv.className='alert w';}
+  else{adv.textContent='Old Regime saving applied. Well planned!';adv.className='alert s';}
+}
+
+// ─── CHECKLIST ───────────────────────────────────────────
+function renderChecklist(){
+  const done=clData.filter(c=>c.done).length;
+  const total=clData.length;
+  document.getElementById('cl-progress').textContent=done+' / '+total+' done';
+  document.getElementById('cl-bar').style.width=Math.round(done/total*100)+'%';
+  document.getElementById('cl-items').innerHTML=clData.map((c,i)=>`
+    <div style="display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)">
+      <input type="checkbox" ${c.done?'checked':''} onchange="clData[${i}].done=this.checked;save();renderChecklist()" style="width:auto;margin-top:2px;cursor:pointer"/>
+      <div style="flex:1">
+        <div style="font-size:13px;font-weight:500;${c.done?'text-decoration:line-through;color:var(--text2)':''}">${c.t}</div>
+        <div style="font-size:11px;color:var(--text2);margin-top:2px">${c.p} &nbsp;·&nbsp; ${c.d}</div>
+      </div>
+      ${c.d==='ASAP'&&!c.done?'<span class="badge overdue">Urgent</span>':c.done?'<span class="badge paid">Done</span>':''}
+    </div>`).join('');
+}
+
+// ─── EXPORT / BACKUP ─────────────────────────────────────
+function exportCSV(type){
+  let rows,data,filename;
+  if(type==='income'){
+    data=records;filename='Income_FY2526.csv';
+    rows=[['Date','Client','Platform','Invoice Ref','Currency','Foreign Amount','SBI Rate','INR Amount','Description'],...data.map(r=>[r.date,r.client,r.platform,r.invRef||'',r.curr,r.amt,r.rate,Math.round(r.inr),r.desc||''])];
+  } else if(type==='expense'){
+    data=expenses;filename='Expenses_FY2526.csv';
+    rows=[['Date','Category','Description','Vendor','Amount (INR)','GST Invoice','Payment Mode'],...data.map(e=>[e.date,e.cat,e.desc||'',e.vendor||'',e.amt,e.gst,e.mode])];
+  } else if(type==='salary'){
+    data=salaries;filename='Salary_FY2526.csv';
+    rows=[['Date','Person','Role','Month','Type','Amount (INR)','Payment Mode','Notes'],...data.map(s=>[s.date,s.name,s.role||'',s.month,s.type,s.amt,s.mode,s.notes||''])];
+  } else if(type==='invoices'){
+    data=invoices;filename='Invoices_FY2526.csv';
+    rows=[['Invoice No','Date','Client','Currency','Foreign Amount','INR Amount','Status','Description'],...data.map(i=>[i.num,i.date,i.client,i.curr,i.total,Math.round(i.inr),i.status,i.desc||''])];
+  }
+  if(!data||!data.length){toast('No records to export!');return;}
+  const csv=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent(csv);a.download=filename;a.click();
+}
+
+function exportAll(){
+  const allData={income:records,expenses,salaries,invoices,exported:new Date().toISOString()};
+  const csv=[
+    '=== INCOME ===',
+    ['Date','Client','Platform','Invoice','Currency','Foreign Amount','Rate','INR','Description'].join(','),
+    ...records.map(r=>[r.date,r.client,r.platform,r.invRef||'',r.curr,r.amt,r.rate,Math.round(r.inr),r.desc||''].map(c=>'"'+c+'"').join(',')),
+    '','=== EXPENSES ===',
+    ['Date','Category','Description','Vendor','Amount INR','GST','Mode'].join(','),
+    ...expenses.map(e=>[e.date,e.cat,e.desc||'',e.vendor||'',e.amt,e.gst,e.mode].map(c=>'"'+c+'"').join(',')),
+    '','=== SALARY ===',
+    ['Date','Person','Role','Month','Type','Amount INR','Mode','Notes'].join(','),
+    ...salaries.map(s=>[s.date,s.name,s.role||'',s.month,s.type,s.amt,s.mode,s.notes||''].map(c=>'"'+c+'"').join(',')),
+  ].join('\n');
+  const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent(csv);a.download='AllData_Rohan_FY2526.csv';a.click();
+}
+
+function backupData(){
+  const data={invoices,records,expenses,salaries,checklist:clData,backup_date:new Date().toISOString()};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='RohanDashboard_Backup_'+today()+'.json';a.click();
+  toast('Backup downloaded!');
+}
+
+function restoreData(input){
+  if(!input.files[0])return;
+  const r=new FileReader();
+  r.onload=e=>{
+    try{
+      const data=JSON.parse(e.target.result);
+      if(data.invoices)invoices=data.invoices;
+      if(data.records)records=data.records;
+      if(data.expenses)expenses=data.expenses;
+      if(data.salaries)salaries=data.salaries;
+      if(data.checklist)data.checklist.forEach((s,i)=>{if(clData[i])clData[i].done=s.done;});
+      save();renderRec();renderExp();renderSal();renderInvList();renderDashboard();renderChecklist();
+      toast('Data restored successfully!');
+    }catch(err){toast('Invalid backup file!');}
+  };
+  r.readAsText(input.files[0]);
+}
+
+// ─── INIT ────────────────────────────────────────────────
+load();
+document.getElementById('in-date').value=today();
+document.getElementById('rec-date').value=today();
+document.getElementById('exp-date').value=today();
+document.getElementById('sal-date').value=today();
+addItem();
+renderRec();renderExp();renderSal();renderInvList();renderDashboard();renderChecklist();
+</script>
+</body>
+</html>
